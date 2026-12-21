@@ -1,0 +1,35 @@
+# Import at https://api.slack.com/apps -> Create New App -> From a manifest.
+# Socket Mode: the bot connects out to Slack, so the server needs no public URL.
+# Change the two names if you call your bot something else.
+display_information:
+  name: Victor
+  description: Turns requests in a thread into coding agent runs and draft pull requests.
+  background_color: "#0f172a"
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: victor
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read  # @victor in channels
+      - channels:history   # read the thread it was mentioned in (public channels)
+      - groups:history     # same, private channels it has been invited to
+      - im:history         # DMs to the bot
+      - chat:write         # progress and results
+      - reactions:write    # 👀 / ✅ on the request
+      - users:read         # names in the brief
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.im
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

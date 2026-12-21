@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# start-work [branch]
+#
+# Gives this Slack thread its own git worktree, on a new branch from the base
+# branch, and prints its path. The agent runs it only when it is about to change
+# code: a question needs no worktree. Running it again in the same thread prints
+# the same path. The branch defaults to the bot's agent/... name; pass a
+# ticket's branch name to use that instead.
+#
+# The bot sets AGENT_REPO (the main clone, which stays on the base branch and is
+# never edited), AGENT_WORKTREE (this thread's worktree path), AGENT_BRANCH,
+# AGENT_BASE_BRANCH and, when the config has a worktreeSetup command,
+# AGENT_WORKTREE_SETUP.
+set -euo pipefail
+
+: "${AGENT_REPO:?not set: start-work only runs inside an agent job}"
+: "${AGENT_WORKTREE:?not set}"
+: "${AGENT_BRANCH:?not set}"
+base="${AGENT_BASE_BRANCH:-main}"
+branch="${1:-$AGENT_BRANCH}"
+
+if [ -d "$AGENT_WORKTREE" ]; then
+  echo "$AGENT_WORKTREE  (already exists, on $(git -C "$AGENT_WORKTREE" rev-parse --abbrev-ref HEAD))"
+  exit 0
+fi
+
+git -C "$AGENT_REPO" fetch --quiet origin "$base"
+# --no-track: the new branch must not take the base branch as its upstream, or a
+# plain `git push` would be refused. The bot sets push.autoSetupRemote instead.
+git -C "$AGENT_REPO" worktree add --quiet --no-track -b "$branch" "$AGENT_WORKTREE" "origin/$base"
+
+if [ -n "${AGENT_WORKTREE_SETUP:-}" ]; then
+  log="$(mktemp)"
+  if ! (cd "$AGENT_WORKTREE" && bash -c "$AGENT_WORKTREE_SETUP") >"$log" 2>&1; then
+    echo "The worktree setup command failed. The worktree exists; its last output was:" >&2
+    tail -n 30 "$log" >&2
+  fi
+  rm -f "$log"
+fi
+
+echo "$AGENT_WORKTREE  (new, on $branch)"
+echo "cd into it before you edit: only files inside it can be changed."

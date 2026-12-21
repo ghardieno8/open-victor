@@ -1,0 +1,34 @@
+{
+  "botName": "Victor",
+  "repoUrl": "https://github.com/your-org/your-repo.git",
+  "baseBranch": "main",
+  "allowedSlackUsers": ["U0123ABCDEF"],
+
+  "model": "",
+  "maxTurns": 300,
+  "timeoutMinutes": 120,
+  "worktreeTtlDays": 7,
+
+  "mainSetup": "",
+  "worktreeSetup": "",
+  "instructions": "",
+
+  "linearTeam": "",
+
+  "scratchDb": {
+    "enabled": false,
+    "psql": "sudo -u postgres psql",
+    "name": "victor_scratch",
+    "host": "localhost",
+    "port": 5432,
+    "extensions": []
+  },
+
+  "secrets": {
+    "slackBotToken": "",
+    "slackAppToken": "",
+    "anthropicApiKey": "",
+    "githubToken": "",
+    "linearApiKey": ""
+  }
+}

@@ -1,0 +1,39 @@
+[Unit]
+Description=@NAME@ Slack bot (Slack requests -> coding agent runs)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@HOME@
+Environment=VICTOR_CONFIG=@CONF_DIR@/victor.config.json
+Environment=PATH=@HOME@/.local/bin:/usr/local/bin:/usr/bin:/bin
+# Optional overrides and the scratch database URL. Root-owned, mode 600.
+EnvironmentFile=-@CONF_DIR@/env
+# Node, not Bun: Slack's Socket Mode client pings through undici, which Bun lacks.
+ExecStart=@NODE@ @APP_DIR@/dist/index.js
+Restart=always
+RestartSec=10
+
+# One job runs at a time. Uncomment to cap its memory on a shared server.
+#MemoryHigh=5G
+#MemoryMax=6G
+
+# The agent runs with permissions bypassed, so this sandbox is the boundary.
+# It can write only inside its own home, sees no other home directory, and
+# cannot gain privileges. See the security section of the README.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindPaths=@HOME@
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

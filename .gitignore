@@ -1,0 +1,8 @@
+dist/
+node_modules/
+
+# Local configuration and secrets. Only the examples are committed.
+victor.config.json
+.env
+.env.*
+deploy/env

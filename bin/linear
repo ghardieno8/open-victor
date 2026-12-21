@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# The agent's Linear command. Runs the bundle that `bun run build` writes.
+exec node "$(dirname "$(readlink -f "$0")")/../dist/linear.js" "$@"

@@ -1,0 +1,21 @@
+# Optional. Copy victor.config.example.json to victor.config.json, fill it in,
+# then: docker compose up -d --build
+services:
+  victor:
+    build: .
+    restart: unless-stopped
+    volumes:
+      # The config is read-only inside the container.
+      - ./victor.config.json:/etc/victor/victor.config.json:ro
+      # The clone, worktrees and thread state survive restarts.
+      - victor-home:/home/victor
+    # To keep secrets out of the JSON, put them in deploy/env and uncomment:
+    # env_file: deploy/env
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Never mount the Docker socket into this container.
+
+volumes:
+  victor-home:

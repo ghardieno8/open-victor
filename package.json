@@ -1,0 +1,23 @@
+{
+  "name": "open-victor",
+  "version": "0.1.0",
+  "description": "A self-hosted Slack bot that turns requests in a thread into coding agent runs and draft pull requests on your repository.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/index.ts src/linear.ts --target=node --packages=external --outdir=dist",
+    "start": "node dist/index.js",
+    "test": "bun test",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.346",
+    "@slack/bolt": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,7 @@
+.git
+node_modules
+dist
+victor.config.json
+.env
+.env.*
+deploy/env
