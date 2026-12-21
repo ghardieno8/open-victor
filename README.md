@@ -48,6 +48,9 @@ Slack (Socket Mode) -> src/index.ts -> main clone reset to the base branch (src/
 
 ## Quick start
 
+This is the short version. [QUICKSTART.md](QUICKSTART.md) is the full walkthrough, with what
+you should see at each step and what to do when something goes wrong.
+
 You need a Linux server with systemd, and these installed system-wide (in `/usr`, not under
 a home directory): Node 20 or newer, [Bun](https://bun.sh), git and the
 [GitHub CLI](https://cli.github.com). The repository must be on GitHub, because the agent
